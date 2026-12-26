@@ -80,3 +80,13 @@ Kategori bisa ditambah langsung pada sheet `Kategori`, dengan jenis persis `Pema
 
 ### Logo aplikasi
 Gambar dompet yang disediakan digunakan sebagai logo pada halaman utama, ilustrasi saldo dashboard, favicon/PWA app icon (192px dan 512px), dan disimpan di `assets/wallet-logo.webp`.
+
+
+## Tampilan versi terbaru
+- Antarmuka responsif dengan navigasi bawah di HP dan sidebar di desktop, terinspirasi dari referensi yang diberikan.
+- 54 pilihan warna aksen, mode terang/gelap, dan preferensi tersimpan di browser.
+- Logo dompet ilustrasi yang sudah dipasang sebelumnya tetap digunakan.
+- Layar masuk meminta PIN lokal saat pertama kali dibuka, lalu PIN yang sama untuk membuka sesi berikutnya.
+
+### Catatan penting tentang login
+PIN ini adalah pengunci lokal di browser/perangkat, bukan akun server. PIN tidak melindungi endpoint Apps Script dan tidak membuat autentikasi multi-perangkat. Untuk keamanan data sungguhan, gunakan autentikasi Google/server-side dan jangan menganggap API key yang dikirim ke JavaScript sebagai rahasia. Jangan unggah API key pribadi ke repositori publik.

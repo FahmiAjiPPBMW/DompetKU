@@ -1,5 +1,5 @@
 // Isi setelah deploy Google Apps Script.
 window.APP_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbytbYLICVyDlAy6dwaqR0W_GV_crP4zsGN8I2P9YfE4ZzTHk0LmmKl9JoEAz_rmJQ4N/exec",
-  API_KEY: "DddKkkUuu35431399FAN"
+  API_URL: "PASTE_WEB_APP_URL_DI_SINI",
+  API_KEY: "GANTI_DENGAN_API_KEY_YANG_SAMA_DI_SCRIPT_PROPERTIES"
 };

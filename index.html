@@ -16,10 +16,10 @@
       <a class="brand" href="#" aria-label="Dompetku beranda"><img class="brand-logo" src="assets/wallet-logo.webp" alt="Ikon dompet DOMPETKU"><span>DOMPETKU</span></a>
       
       <nav id="mainNav">
-        <button class="nav-item active" data-page="dashboard"><span>Dashboard</span></button>
-        <button class="nav-item" data-page="input"><span>Tabel Input</span></button>
-        <button class="nav-item" data-page="rekap"><span>Rekap</span></button>
-        <button class="nav-item" data-page="grafik"><span>Grafik</span></button>
+        <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span><span>Beranda</span></button>
+        <button class="nav-item" data-page="input"><span class="nav-ico">▣</span><span>Dompet</span></button>
+        <button class="nav-item" data-page="rekap"><span class="nav-ico">▥</span><span>Laporan</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-ico">⚙</span><span>Pengaturan</span></button>
       </nav>
       <div class="sidebar-bottom"><span class="status-dot"></span><span id="connectionText">Menghubungkan database...</span></div>
     </aside>
@@ -27,7 +27,7 @@
     <main class="main-content">
       <header class="topbar">
         <div><div class="eyebrow">PENGELOLAAN KEUANGAN PRIBADI</div><h1 id="pageTitle">Dashboard</h1></div>
-        <div class="top-actions"><button class="icon-button" id="refreshBtn" title="Muat ulang">↻</button><div class="avatar">DK</div></div>
+        <div class="top-actions"><button class="icon-button" id="themeModeBtn" title="Mode terang/gelap" aria-label="Mode terang atau gelap">☾</button><button class="icon-button" id="refreshBtn" title="Muat ulang">↻</button><button class="avatar" id="profileBtn" title="Akun">DK</button></div>
       </header>
 
       <section class="page" id="page-input">
@@ -65,6 +65,25 @@
         <div class="panel"><div class="panel-header"><div><h3>Transaksi terbaru</h3><p>Lima transaksi terakhir yang dicatat.</p></div><button class="text-button" data-goto="input">Lihat semua →</button></div><div id="recentTransactions" class="recent-list"></div></div>
       </section>
 
+
+      <section class="page" id="page-settings">
+        <div class="section-heading"><div><h2>Pengaturan tampilan</h2><p>Atur warna dan kenyamanan aplikasi DOMPETKU.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel setting-card">
+            <div class="panel-header"><div><h3>Tema aplikasi</h3><p>Pilih salah satu dari 54 warna aksen.</p></div></div>
+            <div class="theme-mode-row"><span>Mode tampilan</span><div class="mode-switch"><button type="button" data-mode="light" class="selected">Terang</button><button type="button" data-mode="dark">Gelap</button></div></div>
+            <div class="theme-grid" id="themeGrid" aria-label="54 pilihan warna tema"></div>
+            <p class="theme-current">Warna aktif: <strong id="themeName">Ocean Blue</strong></p>
+          </article>
+          <article class="panel setting-card">
+            <div class="panel-header"><div><h3>Profil & keamanan perangkat</h3><p>Pengunci lokal untuk perangkat ini.</p></div></div>
+            <label class="setting-label">Nama tampilan<input id="profileName" type="text" maxlength="40" placeholder="Nama kamu"></label>
+            <button class="secondary-button" id="changePinBtn" type="button">Ubah PIN aplikasi</button>
+            <button class="secondary-button" id="lockAppBtn" type="button">Kunci aplikasi sekarang</button>
+            <p class="security-note">PIN ini hanya mengunci tampilan pada perangkat/browser ini. Ini bukan autentikasi server dan tidak menggantikan perlindungan akun Google atau keamanan API.</p>
+          </article>
+        </div>
+      </section>
       <footer>DOMPETKU <span>•</span> Data tersimpan di Google Spreadsheet milikmu.</footer>
     </main>
   </div>
@@ -84,6 +103,24 @@
     </form>
   </dialog>
   <div id="toast" role="status" class="toast"></div>
+  <section class="auth-screen" id="authScreen" aria-modal="true" role="dialog">
+    <div class="auth-card">
+      <img src="assets/wallet-logo.webp" alt="Logo DOMPETKU" class="auth-logo">
+      <div class="auth-kicker">PERSONAL FINANCE</div>
+      <h1>DOMPETKU</h1>
+      <p id="authIntro">Kelola uang, capai tujuanmu.</p>
+      <form id="authForm">
+        <label id="authPinLabel" for="authPin">PIN aplikasi</label>
+        <input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" minlength="4" maxlength="12" placeholder="Masukkan PIN" required>
+        <label id="authConfirmLabel" for="authConfirm" hidden>Ulangi PIN</label>
+        <input id="authConfirm" type="password" inputmode="numeric" minlength="4" maxlength="12" placeholder="Ulangi PIN" hidden>
+        <button class="primary-button auth-submit" id="authSubmit" type="submit">Masuk</button>
+      </form>
+      <p class="auth-message" id="authMessage"></p>
+      <small>Pengunci perangkat lokal • DOMPETKU</small>
+    </div>
+  </section>
+
   <script src="config.js"></script><script src="app.js"></script>
 </body>
 </html>
