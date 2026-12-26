@@ -1,5 +1,0 @@
-// Isi setelah deploy Google Apps Script.
-window.APP_CONFIG = {
-  API_URL: "PASTE_WEB_APP_URL_DI_SINI",
-  API_KEY: "GANTI_DENGAN_API_KEY_YANG_SAMA_DI_SCRIPT_PROPERTIES"
-};
